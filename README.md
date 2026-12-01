@@ -13,6 +13,8 @@
 
 Simply run `make` or specify a day, like `make day1`.
 
+If developing solutions, run `./build.py` to update the `Makefile` and build.
+
 ## Inputs
 
 There are solutions that deal with inputs, to run them:
