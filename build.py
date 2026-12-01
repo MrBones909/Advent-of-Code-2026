@@ -1,20 +1,6 @@
 #!/usr/bin/env python
 
-import sys
 import os
-
-
-# Source - https://stackoverflow.com/a/14981125
-# Posted by MarcH, modified by community. See post 'Timeline' for change history
-# Retrieved 2026-12-01, License - CC BY-SA 4.0
-def eprint(*args, **kwargs):
-    print(*args, file=sys.stderr, **kwargs)
-
-
-# Handle CLI arg errors
-if (len(sys.argv) > 2 or (len(sys.argv) == 2 and sys.argv[1] != "clean")):
-    eprint("Usage: premake.py [clean]")
-    exit(64)
 
 # Set output
 output = "Makefile"
