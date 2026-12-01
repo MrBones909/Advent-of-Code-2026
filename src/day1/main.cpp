@@ -84,18 +84,15 @@ int main() {
 
 	string input = "input/day1.txt";
 
-	cout << "Getting input data from '" << input << "'..." << endl;
+	cout << "\nGetting input data from '" << input << "'" << endl;
 	string data = getData(input);
-	cout << "Input found" << endl;
+	cout << "Input found\n" << endl;
 
-	cout << "Mapping IDs..." << endl;
 	map<int, int> idcount = getIdCount(data);
 	cout << idcount.size() << " unique IDs found" << endl;
 
-	cout << "Sorting IDs by count..." << endl;
 	vector<int> ids = sortKeys(idcount);
 
-	cout << "Calculating answer..." << endl;
 	int answer = ids[0] * ids[1] * ids[2];
 	cout << "Three most common IDs: ";
 	cout << ids[0] << ":" << idcount[ids[0]] << ", ";
@@ -103,7 +100,6 @@ int main() {
 	cout << ids[2] << ":" << idcount[ids[2]] << endl;
 	cout << "Answer is: " << answer << endl;
 
-	cout << "Program end" << endl;
 	return 0;
 
 }
