@@ -55,8 +55,8 @@ map<int, int> getIdCount(string data) {
 
 bool valCmp(pair<int, int>& a, pair<int, int>& b) {
 
-	// Return true if a's value is smaller than b's
-	return a.second < b.second;
+	// Return true if b's value is smaller than a's
+	return a.second > b.second;
 
 }
 
@@ -97,6 +97,10 @@ int main() {
 
 	cout << "Calculating answer..." << endl;
 	int answer = ids[0] * ids[1] * ids[2];
+	cout << "Three most common IDs: ";
+	cout << ids[0] << ":" << idcount[ids[0]] << ", ";
+	cout << ids[1] << ":" << idcount[ids[1]] << ", ";
+	cout << ids[2] << ":" << idcount[ids[2]] << endl;
 	cout << "Answer is: " << answer << endl;
 
 	cout << "Program end" << endl;
