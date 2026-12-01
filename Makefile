@@ -4,7 +4,6 @@ CXXFLAGS = -Wall -g
 
 # Output directories
 BIN_DIR = bin
-OBJ_DIR = build
 
 # Source directory
 SRC_DIR = src
@@ -21,7 +20,4 @@ day1:
 
 # Clean build artifacts and configuration
 clean:
-	@if [ -f $(BIN_DIR) ]; then								\
-		rm -rf $(OBJ_DIR) $(BIN_DIR) compile_commands.json;	\
-	fi
-
+	@rm -rf $(BIN_DIR)
