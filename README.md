@@ -4,4 +4,20 @@
 
 </div>
 
+## Prerequisites
+
+- [g++](https://gcc.gnu.org/)
+- [make](https://www.gnu.org/software/make/)
+
+## Building
+
+Simply run `make` or specify a day, like `make day1`.
+
+## Inputs
+
+There are solutions that deal with inputs, to run them:
+
+1. Download input for day from [here](https://adventofcode.com/2026)
+2. Place as `input/day#.txt`
+3. Run the corresponding binary
 
