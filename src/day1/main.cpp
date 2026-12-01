@@ -23,24 +23,31 @@ string getData(string input) {
 
 }
 
-//map<int, int> getIdCount(string data) {
+map<int, int> getIdCount(string data) {
 
-	// TODO: Make key value pairs, key is id and value is count
-	
-	/* Pseudocode
-	 *
-	 * 	// key is id, value is count
-	 * 	map<int, int> idcount;
+	// key is id, value is count
+	map<int, int> idcount;
+
+	/* TODO
 	 *
 	 * 	// Iterate through lines of data
 	 * 	istringstream iss(data);
-	 * 	for (string line; getline(iss, line); ) {
-	 * 		
+	 * 	for (string id; getline(iss, id); ) {
+	 * 		if (!idcount[id]) {
+	 * 			// Add new id with starting count of 1
+	 * 			idcount.append(id, 1);
+	 * 		} else {
+	 *			// Iterate id count
+	 * 			idcount[id]++;
+	 * 		}
 	 * 	}
 	 *
 	 */
 
-//}
+	 // Return map of id counts
+	 return idcount;
+
+}
 
 //int getAnswer(map<int, int> idcount) {
 
