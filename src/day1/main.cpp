@@ -6,6 +6,8 @@
 #include <fstream> 
 #include <sstream>
 #include <map>
+#include <vector>
+#include <algorithm>
 
 using namespace std;
 
@@ -51,11 +53,32 @@ map<int, int> getIdCount(string data) {
 
 }
 
-//int getAnswer(map<int, int> idcount) {
+bool valCmp(pair<int, int>& a, pair<int, int>& b) {
 
-	// TODO: Sort the pairs by count, take top three and multiply keys
+	// Return true if a's value is smaller than b's
+	return a.second < b.second;
 
-//}
+}
+
+vector<int> sortKeys(map<int, int>& idcount) {
+
+	// Create vector of map pairs
+	vector<pair<int, int>> idvector;
+	for (auto& it : idcount)
+		idvector.push_back(it);
+
+	// Sort vector by value
+	sort(idvector.begin(), idvector.end(), valCmp);
+
+	// Put keys in vector in order
+	vector<int> keys;
+	for (pair<int, int> keypair : idvector)
+		keys.push_back(keypair.first);
+
+	// Return vector of keys in order
+	return keys;
+
+}
 
 int main() {
 
@@ -68,6 +91,13 @@ int main() {
 	cout << "Mapping IDs..." << endl;
 	map<int, int> idcount = getIdCount(data);
 	cout << idcount.size() << " unique IDs found" << endl;
+
+	cout << "Sorting IDs by count..." << endl;
+	vector<int> ids = sortKeys(idcount);
+
+	cout << "Calculating answer..." << endl;
+	int answer = ids[0] * ids[1] * ids[2];
+	cout << "Answer is: " << answer << endl;
 
 	cout << "Program end" << endl;
 	return 0;
