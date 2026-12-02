@@ -12,7 +12,7 @@ f = open(output, 'w')
 f.write(
     "# Compiler and flags\n"    +
     "CXX = g++\n"               +
-    "CXXFLAGS = -Wall -g\n\n"   +
+    "CXXFLAGS = -Wall -g -std=c++20\n\n"   +
     "# Output directories\n"    +
     "BIN_DIR = bin\n\n"         +
     "# Source directory\n"      +
