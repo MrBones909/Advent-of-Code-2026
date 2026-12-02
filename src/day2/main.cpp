@@ -52,12 +52,12 @@ int main(int argc, char* argv[]) {
 		switch (getopt(argc, argv, "o")) {
 			case 'o':
 				// Temp test
-				waypoint_order.push_back('v');
-				waypoint_order.push_back('b');
-				waypoint_order.push_back('g');
-				waypoint_order.push_back('y');
-				waypoint_order.push_back('o');
 				waypoint_order.push_back('r');
+				waypoint_order.push_back('r');
+				waypoint_order.push_back('b');
+				waypoint_order.push_back('b');
+				waypoint_order.push_back('y');
+				waypoint_order.push_back('y');
 
 				// TODO: Optimize order for distance
 				break;
@@ -85,7 +85,6 @@ int main(int argc, char* argv[]) {
 
 	size_t dist = 0;
 	size_t i = 1;
-	// TODO: Allow waypoint_order to not contain all colors
 	for (char c : data) {
 		// Check if waypoint_order contains char
 		if (count(waypoint_order.begin(), waypoint_order.end(), c) > 0) {
@@ -109,4 +108,3 @@ int main(int argc, char* argv[]) {
 	return 0;
 
 }
-
