@@ -30,7 +30,7 @@ In the repository's directory enter these commands:
 
 ```bash
 git config --local user.name "<username>"
-git config --local user.email "<private-gitlab-email>"
+git config --local user.email "<private-github-email>"
 
 # If you have a non-default ssh key file
 git config --local core.sshCommand "ssh -i /path/to/ssh/key"
