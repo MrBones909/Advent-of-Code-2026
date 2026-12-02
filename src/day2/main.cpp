@@ -2,9 +2,11 @@
  * https://adventofcode.com/2026/day/2
  */
 
+#include <getopt.h>
 #include <cstring>
 #include <iostream>
 #include <fstream>
+#include <vector>
 
 using namespace std;
 
@@ -40,9 +42,39 @@ string getData(string input) {
 
 }
 
-int main() {
+int main(int argc, char* argv[]) {
 
-	char waypoint_order[6] = {'r', 'o', 'y', 'g', 'b', 'v'};
+	vector<char> waypoint_order;
+
+	// Handle CLI args
+	for (;;) {
+		switch (getopt(argc, argv, "o")) {
+			case 'o':
+				// Temp test
+				waypoint_order.push_back('r');
+				waypoint_order.push_back('r');
+				waypoint_order.push_back('b');
+				waypoint_order.push_back('b');
+				waypoint_order.push_back('y');
+				waypoint_order.push_back('y');
+
+				// TODO: Optimize order for distance
+				break;
+			case -1:
+				waypoint_order.push_back('r');
+				waypoint_order.push_back('o');
+				waypoint_order.push_back('y');
+				waypoint_order.push_back('g');
+				waypoint_order.push_back('b');
+				waypoint_order.push_back('v');
+				break;
+			default:
+				cout << "\nUsage: day2 [-o]" << endl;
+				exit(EXIT_FAILURE);
+		}
+
+		break;
+	}
 
 	string input = "input/day2.txt";
 
@@ -52,16 +84,17 @@ int main() {
 
 	size_t dist = 0;
 	size_t i = 1;
+	// TODO: Allow waypoint_order to not contain all colors
 	for (char c : data) {
 		while (c != waypoint_order[i]) {
 			dist++;
 			i++;
-			if (i >= sizeof(waypoint_order)) i = 0;
+			if (i >= waypoint_order.size()) i = 0;
 		}
 		if (c == waypoint_order[i]) {
 			dist++;
 			i++;
-			if (i >= sizeof(waypoint_order)) i = 0;
+			if (i >= waypoint_order.size()) i = 0;
 		}
 	}
 
