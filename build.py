@@ -30,7 +30,7 @@ subdirectories = [file.path for file in os.scandir("src/") if file.is_dir()]
 def printDayName(subdirectories : list):
     for directory in subdirectories:
         name = directory.removeprefix("src/")
-        f.write(name)
+        f.write(name + " ")
 
 def printTargets(subdirectories : list):
     for directory in subdirectories:
