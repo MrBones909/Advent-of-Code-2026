@@ -51,12 +51,12 @@ int main(int argc, char* argv[]) {
 		switch (getopt(argc, argv, "o")) {
 			case 'o':
 				// Temp test
-				waypoint_order.push_back('r');
-				waypoint_order.push_back('r');
+				waypoint_order.push_back('v');
 				waypoint_order.push_back('b');
-				waypoint_order.push_back('b');
+				waypoint_order.push_back('g');
 				waypoint_order.push_back('y');
-				waypoint_order.push_back('y');
+				waypoint_order.push_back('o');
+				waypoint_order.push_back('r');
 
 				// TODO: Optimize order for distance
 				break;
