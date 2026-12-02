@@ -50,22 +50,22 @@ int main() {
 	string data = getData(input);
 	cout << "Input found\n" << endl;
 
-	size_t dist = 1;
+	size_t dist = 0;
+	size_t i = 1;
 	for (char c : data) {
-
-		size_t i = 0;
 		while (c != waypoint_order[i]) {
-			cout << i << ": " << c << " ?= " << waypoint_order[i] << endl;
+			dist++;
 			i++;
-			if (i == sizeof(waypoint_order)) {
-				dist += i;
-				i = 0;
-			}
+			if (i >= sizeof(waypoint_order)) i = 0;
 		}
-		dist += i;
+		if (c == waypoint_order[i]) {
+			dist++;
+			i++;
+			if (i >= sizeof(waypoint_order)) i = 0;
+		}
 	}
 
-	cout << "Total Distance: " << dist;
+	cout << "Total Distance: " << dist << endl;
 
 	return 0;
 
