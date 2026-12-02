@@ -2,6 +2,7 @@
  * https://adventofcode.com/2026/day/2
  */
 
+#include <algorithm>
 #include <getopt.h>
 #include <cstring>
 #include <iostream>
@@ -86,15 +87,20 @@ int main(int argc, char* argv[]) {
 	size_t i = 1;
 	// TODO: Allow waypoint_order to not contain all colors
 	for (char c : data) {
-		while (c != waypoint_order[i]) {
-			dist++;
-			i++;
-			if (i >= waypoint_order.size()) i = 0;
-		}
-		if (c == waypoint_order[i]) {
-			dist++;
-			i++;
-			if (i >= waypoint_order.size()) i = 0;
+		// Check if waypoint_order contains char
+		if (count(waypoint_order.begin(), waypoint_order.end(), c) > 0) {
+			while (c != waypoint_order[i]) {
+				dist++;
+				i++;
+				if (i >= waypoint_order.size()) i = 0;
+			}
+			if (c == waypoint_order[i]) {
+				dist++;
+				i++;
+				if (i >= waypoint_order.size()) i = 0;
+			}
+		} else {
+			continue;
 		}
 	}
 
