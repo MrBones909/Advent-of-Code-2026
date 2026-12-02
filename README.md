@@ -23,3 +23,16 @@ There are solutions that deal with inputs, to run them:
 2. Place as `input/day#.txt`
 3. Run the corresponding binary
 
+## Local Git Configuration
+
+You can configure a Git identity to use for this project specifically.
+In the repository's directory enter these commands:
+
+```bash
+git config --local user.name "<username>"
+git config --local user.email "<private-gitlab-email>"
+
+# If you have a non-default ssh key file
+git config --local core.sshCommand "ssh -i /path/to/ssh/key"
+```
+
