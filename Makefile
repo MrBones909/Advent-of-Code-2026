@@ -8,10 +8,10 @@ BIN_DIR = bin
 # Source directory
 SRC_DIR = src
 
-.PHONY: all day1 day2  clean
+.PHONY: all day1 day2 day3  clean
 
 # Run all targets
-all: clean day1 day2 
+all: clean day1 day2 day3 
 
 # Build AoC day1 solution
 day1:
@@ -22,6 +22,11 @@ day1:
 day2:
 	@mkdir -p $(BIN_DIR)
 	$(CXX) $(CXXFLAGS) -o $(BIN_DIR)/day2 $(SRC_DIR)/day2/main.cpp
+
+# Build AoC day3 solution
+day3:
+	@mkdir -p $(BIN_DIR)
+	$(CXX) $(CXXFLAGS) -o $(BIN_DIR)/day3 $(SRC_DIR)/day3/main.cpp
 
 # Clean build artifacts and configuration
 clean:
