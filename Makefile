@@ -8,10 +8,10 @@ BIN_DIR = bin
 # Source directory
 SRC_DIR = src
 
-.PHONY: all day1 day2 day3  clean
+.PHONY: all day1 day2 day3 clean
 
 # Run all targets
-all: clean day1 day2 day3 
+all: day1 day2 day3 
 
 # Build AoC day1 solution
 day1:
@@ -30,4 +30,4 @@ day3:
 
 # Clean build artifacts and configuration
 clean:
-	@rm -rf $(BIN_DIR)
+	@rm -rf $(BIN_DIR) compile_commands.json

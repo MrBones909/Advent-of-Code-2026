@@ -48,14 +48,14 @@ def printTargets(subdirectories : list):
 # Print .PHONY
 f.write(".PHONY: all ")
 printDayName(subdirectories)
-f.write(" clean\n\n")
+f.write("clean\n\n")
 
 # Print targets
 
 # all
 f.write(
     "# Run all targets\n"   +
-    "all: clean "
+    "all: "
 )
 printDayName(subdirectories)
 f.write("\n\n")
@@ -67,11 +67,13 @@ printTargets(subdirectories)
 f.write(
     "# Clean build artifacts and configuration\n"   +
     "clean:\n"                                      +
-    "\t@rm -rf $(BIN_DIR)"
+    "\t@rm -rf $(BIN_DIR) compile_commands.json"
 )
 
 # Close filestream
 f.close()
 
-# Run make
-os.system("make")
+# Run make, with bear if possible
+os.system(
+    "if command -v bear >/dev/null 2>&1; then make clean && bear -- make; else make; fi"
+)

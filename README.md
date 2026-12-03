@@ -14,6 +14,9 @@
 Simply run `make` or specify a day, like `make day1`.
 
 If developing solutions, run `./build.py` to update the `Makefile` and build.
+If the [bear](https://github.com/rizsotto/Bear) configuration generator is installed
+it will remove existing build products and `compile_commands.json`
+and then generate a new `compile_commands.json` alongside the build.
 
 ## Inputs
 
