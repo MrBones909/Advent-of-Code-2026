@@ -63,7 +63,27 @@ str getData(str input) {
 
 }
 
+// Get coordinates of every tree and store them in a 2D vector
+coords getCoords(str data) {
+
+	coords trees;
+	sstream iss(data);
+	int y = 0;
+	for (str line; getline(iss, line);) {
+		int x = 0;
+		for (char spot : line) {
+			if (spot == '#') trees.push_back({x, y});
+			x++;
+		}
+		y++;
+	}
+
+	return trees;
+
+}
+
 void coordPrinter(coords trees) {
+
 	int len = 0;
 	for (auto e : trees) {
 		print std::setw(1) + std::left;
@@ -75,6 +95,7 @@ void coordPrinter(coords trees) {
 		}
 	}
 	print end;
+
 }
 
 int main(int argc, char* argv[]) {
@@ -103,18 +124,9 @@ int main(int argc, char* argv[]) {
 	str data = getData(input);
 	print "Input found\n" + end;
 
-	// Get coordinates of every tree and store them in a 2D vector
-	coords trees;
-	sstream iss(data);
-	int y = 0;
-	for (str line; getline(iss, line);) {
-		int x = 0;
-		for (char spot : line) {
-			if (spot == '#') trees.push_back({x, y});
-			x++;
-		}
-		y++;
-	}
+	// Get tree coordinates
+	print "Getting tree coordinates" + end;
+	coords trees = getCoords(data);
 
 	// Output coords as columns
 	if (coord_flag) {
