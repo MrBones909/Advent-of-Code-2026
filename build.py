@@ -75,5 +75,7 @@ f.close()
 
 # Run make, with bear if possible
 os.system(
-    "if command -v bear >/dev/null 2>&1; then make clean && bear -- make; else make; fi"
+    "if command -v bear >/dev/null 2>&1;"   +
+    "then make clean && bear -- make;"      +
+    "else make; fi"
 )
