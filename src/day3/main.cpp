@@ -12,6 +12,16 @@ typedef std::string 	str;
 auto&	eprint		= 	std::cerr;
 auto&	print		=	std::cout;
 #define end				std::endl
+#define	eprint			eprint +
+#define print			print  +
+
+// Operator overloading (experimenting)
+std::ostream& operator+(std::ostream &os, const str &rs) {
+	return os << rs;
+}
+std::ostream& operator+(std::ostream &os, std::ostream&(*nl)(std::ostream&)) {
+	return os << nl;
+}
 
 str getData(str input) {
 
@@ -23,7 +33,7 @@ str getData(str input) {
 		if (ifs.fail())
 			throw strerror(errno);
 	} catch (const char* msg) {
-		eprint << "Fatal Error: " << msg << end;
+		eprint "Fatal Error: " + msg + end;
 		exit(errno);
 	}
 
@@ -37,7 +47,7 @@ str getData(str input) {
 	ifs.close();
 
 	if (data.empty()) {
-		eprint << "Fatal Error: Data is missing" << end;
+		eprint "Fatal Error: Data is missing" + end;
 		exit(EXIT_FAILURE);
 	}
 
@@ -49,9 +59,9 @@ int main() {
 
 	str input = "input/day3.txt";
 
-	print << "\nGetting input data from '" << input << "'" << end;
+	print "\nGetting input data from '" + input + "'" + end;
 	str data = getData(input);
-	print << "Input found\n" << end;
+	print "Input found\n" + end;
 
 	return 0;
 
