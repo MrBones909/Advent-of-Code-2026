@@ -17,9 +17,9 @@ typedef std::string 						str;
 typedef std::vector<std::pair<int, int>> 	coords;
 auto&	eprint							= 	std::cerr;
 auto&	print							=	std::cout;
-#define end									std::endl
 #define	eprint								eprint 	+
 #define print								print  	+
+#define end									std::endl
 
 // Operator overloading (experimenting)
 namespace std {
@@ -132,6 +132,20 @@ int main(int argc, char* argv[]) {
 	if (coord_flag) {
 		coordPrinter(trees);
 	}
+
+	// TODO: Find and count squares
+	// Find all elements that have the same x value
+	// Compare y values of those elements
+	/* TODO
+	 *
+	 *	for (element in trees) {
+	 *		// TODO: Put elements in buckets of the same x coord
+	 *	}
+	 *
+	 *	// TODO: Walk elements in the buckets themselves, comparing y coords
+	 *	// TODO: Find out if there are squares and count them
+	 *
+	 */
 
 	return 0;
 
