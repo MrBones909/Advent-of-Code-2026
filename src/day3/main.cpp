@@ -16,11 +16,13 @@ auto&	print		=	std::cout;
 #define print			print  +
 
 // Operator overloading (experimenting)
-std::ostream& operator+(std::ostream &os, const str &rs) {
-	return os << rs;
-}
-std::ostream& operator+(std::ostream &os, std::ostream&(*nl)(std::ostream&)) {
-	return os << nl;
+namespace std {
+	ostream& operator+(ostream &os, const string &rs) {
+		return os << rs;
+	}
+	ostream& operator+(ostream &os, ostream&(*nl)(ostream&)) {
+		return os << nl;
+	}
 }
 
 str getData(str input) {
