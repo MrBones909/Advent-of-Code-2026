@@ -43,6 +43,18 @@ string getData(string input) {
 
 }
 
+void optimizeDistance(vector<char>& waypoint_order) {
+
+	// Temp test
+	waypoint_order.push_back('r');
+	waypoint_order.push_back('r');
+	waypoint_order.push_back('b');
+	waypoint_order.push_back('b');
+	waypoint_order.push_back('y');
+	waypoint_order.push_back('y');
+
+}
+
 int main(int argc, char* argv[]) {
 
 	vector<char> waypoint_order;
@@ -51,15 +63,7 @@ int main(int argc, char* argv[]) {
 	for (;;) {
 		switch (getopt(argc, argv, "o")) {
 			case 'o':
-				// Temp test
-				waypoint_order.push_back('r');
-				waypoint_order.push_back('r');
-				waypoint_order.push_back('b');
-				waypoint_order.push_back('b');
-				waypoint_order.push_back('y');
-				waypoint_order.push_back('y');
-
-				// TODO: Optimize order for distance
+				optimizeDistance(waypoint_order);
 				break;
 			case -1:
 				waypoint_order.push_back('r');
