@@ -143,7 +143,7 @@ int main(int argc, char* argv[]) {
 	bool coord_flag		= false;
 
 	// CLI args
-	for (;;) {
+	for (int i = 0; i < argc; i++) {
 		switch (getopt(argc, argv, "bch")) {
 			case 'b':
 				bucket_flag = true;
@@ -154,10 +154,12 @@ int main(int argc, char* argv[]) {
 			case -1:
 				break;
 			default:
-				print "\nUsage: day3 [-c]\n";
+				print "\nUsage: day3 [options]\n"				+
+					  "  options:\n"							+
+					  "    -b: Print buckets debug output\n"	+
+					  "    -c: Print coordinates debug output\n";
 				break;
 		}
-		break;
 	}
 
 	str input = "input/day3.txt";
@@ -167,7 +169,6 @@ int main(int argc, char* argv[]) {
 	print "Input found\n\n";
 
 	// Get tree coordinates
-	print "Getting tree coordinates\n\n";
 	coords trees = getCoords(data);
 
 	// Output coords as columns
