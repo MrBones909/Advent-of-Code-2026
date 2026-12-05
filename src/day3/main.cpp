@@ -41,7 +41,7 @@ str getData(str input) {
 		if (ifs.fail())
 			throw strerror(errno);
 	} catch (const char* msg) {
-		eprint "Fatal Error: " + msg + end;
+		eprint "Fatal Error: " + msg + "\n";
 		exit(errno);
 	}
 
@@ -55,7 +55,7 @@ str getData(str input) {
 	ifs.close();
 
 	if (data.empty()) {
-		eprint "Fatal Error: Data is missing" + end;
+		eprint "Fatal Error: Data is missing\n";
 		exit(EXIT_FAILURE);
 	}
 
@@ -112,7 +112,7 @@ int main(int argc, char* argv[]) {
 			case -1:
 				break;
 			default:
-				print "\nUsage: day3 [-c]" + end;
+				print "\nUsage: day3 [-c]\n";
 				break;
 		}
 		break;
@@ -120,16 +120,17 @@ int main(int argc, char* argv[]) {
 
 	str input = "input/day3.txt";
 
-	print "\nGetting input data from '" + input + "'" + end;
+	print "\nGetting input data from '" + input + "'\n";
 	str data = getData(input);
 	print "Input found\n" + end;
 
 	// Get tree coordinates
-	print "Getting tree coordinates" + end;
+	print "Getting tree coordinates\n\n";
 	coords trees = getCoords(data);
 
 	// Output coords as columns
 	if (coord_flag) {
+		print "Tree Coordinates:\n";
 		coordPrinter(trees);
 	}
 
