@@ -9,17 +9,21 @@
 #include <fstream>
 #include <sstream>
 #include <vector>
+#include <list>
 
 // Aliases (experimenting)
-typedef std::ifstream						fstream;
-typedef std::istringstream					sstream;
-typedef std::string 						str;
-typedef std::vector<std::pair<int, int>> 	coords;
-auto&	eprint							= 	std::cerr;
-auto&	print							=	std::cout;
-#define	eprint								eprint 	+
-#define print								print  	+
-#define end									std::endl
+typedef std::ifstream		fstream;
+typedef std::istringstream	sstream;
+typedef std::string 		str;
+typedef std::pair<int, int>	coord;
+typedef std::vector<coord> 	coords;
+typedef std::list<int>		bucket;
+typedef std::vector<bucket>	buckets;
+auto&	eprint			= 	std::cerr;
+auto&	print			=	std::cout;
+#define	eprint				eprint 	+
+#define print				print  	+
+#define end					std::endl
 
 // Operator overloading (experimenting)
 namespace std {
@@ -82,6 +86,40 @@ coords getCoords(str data) {
 
 }
 
+buckets getBuckets(coords trees) {
+
+	// Generate empty buckets
+	buckets bkts;
+	size_t elements = (size_t)(trees.back().second) + 1;
+	for (size_t i = 0; i < elements; i++) bkts.push_back(bucket());
+
+	// Find all elements that have the same y value
+	for (coord c : trees) {
+		// Coordinate variables for clarity
+		auto& x		= c.first;
+		size_t y 	= (size_t)(c.second);
+
+		// Put coords with same y value in same bucket
+		bkts[y].push_back(x);
+	}
+	return bkts;
+
+}
+
+void bucketPrinter(buckets bkts) {
+
+	for (size_t y = 0; y < bkts.size(); y++) {
+		print std::setw(1) + std::left;
+		print "Y Coord: " + y + "\tX Coords: { ";
+		for (int x : bkts[y]) {
+			print x + ", ";
+		}
+		print "}" + end;
+	}
+	print end;
+
+}
+
 void coordPrinter(coords trees) {
 
 	int len = 0;
@@ -101,13 +139,17 @@ void coordPrinter(coords trees) {
 int main(int argc, char* argv[]) {
 
 	// Flags
-	bool coord_flag = false;
+	bool bucket_flag 	= false;
+	bool coord_flag		= false;
 
 	// CLI args
 	for (;;) {
-		switch (getopt(argc, argv, "ch")) {
+		switch (getopt(argc, argv, "bch")) {
+			case 'b':
+				bucket_flag = true;
+				break;
 			case 'c':
-				coord_flag = true;
+				coord_flag 	= true;
 				break;
 			case -1:
 				break;
@@ -122,7 +164,7 @@ int main(int argc, char* argv[]) {
 
 	print "\nGetting input data from '" + input + "'\n";
 	str data = getData(input);
-	print "Input found\n" + end;
+	print "Input found\n\n";
 
 	// Get tree coordinates
 	print "Getting tree coordinates\n\n";
@@ -134,16 +176,20 @@ int main(int argc, char* argv[]) {
 		coordPrinter(trees);
 	}
 
-	// TODO: Find and count squares
-	// Find all elements that have the same x value
-	// Compare y values of those elements
+	// Generate vector of lists for coordinates with matching y value
+	buckets bkts = getBuckets(trees);
+
+	// Output vector of lists
+	if (bucket_flag) {
+		print "Buckets:\n";
+		bucketPrinter(bkts);
+	}
+
+	// Compare x values of those elements
 	/* TODO
 	 *
-	 *	for (element in trees) {
-	 *		// TODO: Put elements in buckets of the same x coord
-	 *	}
-	 *
-	 *	// TODO: Walk elements in the buckets themselves, comparing y coords
+	 *	// TODO: Walk elements in the buckets themselves, comparing x coords
+	 *	// TODO: If two of the same x coord in two y buckets, it is a square
 	 *	// TODO: Find out if there are squares and count them
 	 *
 	 */
