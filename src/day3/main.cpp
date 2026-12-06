@@ -195,6 +195,22 @@ int main(int argc, char* argv[]) {
 	 * 		- Two x elements with same value
 	 *	3. Increment count, as this is a square
 	 *
+	 *	int count = 0;
+	 *	for (bkt : bkts) {
+	 *		for (x : bkt) {
+	 *			size_t y = 1;
+	 *			// iterate through linked list
+	 *			// start at element after x
+	 *			iter* = points to element after x
+	 *			while (iter* != bkt.end()) {
+	 *				bool matches_x = bkts[y].find(x);
+	 *				bool matches_i = bkts[y].find(iter);
+	 *				y++;
+	 *				if (matches_x && matches_i) count++;
+	 *			}
+	 *		}
+	 *	}
+	 *
 	 */
 
 	return 0;
