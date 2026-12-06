@@ -23,7 +23,6 @@ auto&	eprint			= 	std::cerr;
 auto&	print			=	std::cout;
 #define	eprint				eprint 	+
 #define print				print  	+
-#define end					std::endl
 
 // Operator overloading (experimenting)
 namespace std {
@@ -106,6 +105,44 @@ buckets getBuckets(coords trees) {
 
 }
 
+int countSquares(buckets bkts) {
+
+	int count = 0;
+
+	// Iterate through buckets
+	for (bucket bkt : bkts) {
+		// Iterate through bucket elements
+		for (int x : bkt) {
+			// track distance between bucket elements as y coord
+			size_t y = 1;
+
+			// iterate through linked list
+			// start at element after x
+			bucket::iterator it;
+			for (it = bkt.begin()++; it != bkt.end(); ++it) {
+				bool matches_x = false;
+				bool matches_i = false;
+				if (!bkts[y].empty()) {
+					for (int x2 : bkts[y]) {
+						if (x2 == x) {
+							matches_x = true;
+						}
+						if (x2 == *it) {
+							matches_i = true;
+							break;
+						}
+					}
+				}
+				y++;
+				if (matches_x && matches_i) count++;
+			}
+		}
+	}
+
+	return count;
+
+}
+
 void bucketPrinter(buckets bkts) {
 
 	for (size_t y = 0; y < bkts.size(); y++) {
@@ -114,9 +151,9 @@ void bucketPrinter(buckets bkts) {
 		for (int x : bkts[y]) {
 			print x + ", ";
 		}
-		print "}" + end;
+		print "}" + std::endl;
 	}
-	print end;
+	print std::endl;
 
 }
 
@@ -129,10 +166,10 @@ void coordPrinter(coords trees) {
 		len++;
 		if (len == 4) {
 			len = 0;
-			print end;
+			print std::endl;
 		}
 	}
-	print end;
+	print std::endl;
 
 }
 
@@ -186,32 +223,10 @@ int main(int argc, char* argv[]) {
 		bucketPrinter(bkts);
 	}
 
-	// Compare x values of those elements
-	/* TODO
-	 *
-	 * 	1. Get two x elements from same bucket
-	 * 	2. Look for matching x elements in bucket 
-	 * 		- Bucket index = distance between first two x elements
-	 * 		- Two x elements with same value
-	 *	3. Increment count, as this is a square
-	 *
-	 *	int count = 0;
-	 *	for (bkt : bkts) {
-	 *		for (x : bkt) {
-	 *			size_t y = 1;
-	 *			// iterate through linked list
-	 *			// start at element after x
-	 *			iter* = points to element after x
-	 *			while (iter* != bkt.end()) {
-	 *				bool matches_x = bkts[y].find(x);
-	 *				bool matches_i = bkts[y].find(iter);
-	 *				y++;
-	 *				if (matches_x && matches_i) count++;
-	 *			}
-	 *		}
-	 *	}
-	 *
-	 */
+	// Count squares
+	int count = countSquares(bkts);
+
+	print "There are " + count + " squares!\n";
 
 	return 0;
 
