@@ -189,9 +189,11 @@ int main(int argc, char* argv[]) {
 	// Compare x values of those elements
 	/* TODO
 	 *
-	 *	// TODO: Walk elements in the buckets themselves, comparing x coords
-	 *	// TODO: If two of the same x coord in two y buckets, it is a square
-	 *	// TODO: Find out if there are squares and count them
+	 * 	1. Get two x elements from same bucket
+	 * 	2. Look for matching x elements in bucket 
+	 * 		- Bucket index = distance between first two x elements
+	 * 		- Two x elements with same value
+	 *	3. Increment count, as this is a square
 	 *
 	 */
 
