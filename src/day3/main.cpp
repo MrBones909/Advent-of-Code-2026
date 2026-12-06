@@ -110,31 +110,43 @@ int countSquares(buckets bkts) {
 	int count = 0;
 
 	// Iterate through buckets
-	for (bucket bkt : bkts) {
+	for (size_t i = 0; i < bkts.size() / 2; i++) {
+		bucket bkt = bkts[i];
 		// Iterate through bucket elements
 		for (int x : bkt) {
-			// track distance between bucket elements as y coord
-			size_t y = 1;
-
 			// iterate through linked list
 			// start at element after x
-			bucket::iterator it;
-			for (it = bkt.begin()++; it != bkt.end(); ++it) {
+			bucket::iterator it = bkt.begin();
+			// get to x
+			do {
+				it++;
+			} while (*it != x);
+			if (it == bkt.end()--) break;
+			while (it != bkt.end()) {
+				// track distance between bucket elements as y coord
+				size_t y = (size_t)(*it - x) + i;
+				if (y > bkts.size()) break;
+
+				// match flags
 				bool matches_x = false;
 				bool matches_i = false;
+
+				// walk through non-empty lists
 				if (!bkts[y].empty()) {
 					for (int x2 : bkts[y]) {
 						if (x2 == x) {
 							matches_x = true;
+							print "Match found! " + x +  "," + i + " == " + x2 + "," + y + "\n";
 						}
 						if (x2 == *it) {
 							matches_i = true;
+							print "Match found! " + *it + "," + i + " == " + x2 + "," + y + "\n";
 							break;
 						}
 					}
+					if (matches_x && matches_i) count++;
 				}
-				y++;
-				if (matches_x && matches_i) count++;
+				it++;
 			}
 		}
 	}
