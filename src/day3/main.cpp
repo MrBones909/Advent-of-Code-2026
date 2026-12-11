@@ -105,7 +105,7 @@ buckets getBuckets(coords trees) {
 
 }
 
-int countSquares(buckets bkts) {
+int countSquares(buckets bkts, bool match_flag) {
 
 	int count = 0;
 
@@ -136,11 +136,13 @@ int countSquares(buckets bkts) {
 					for (int x2 : bkts[y]) {
 						if (x2 == x) {
 							matches_x = true;
-							print "Match found! " + x +  "," + i + " == " + x2 + "," + y + "\n";
+							if (match_flag)
+								print "Match found! " + x +  "," + i + " == " + x2 + "," + y + "\n";
 						}
 						if (x2 == *it) {
 							matches_i = true;
-							print "Match found! " + *it + "," + i + " == " + x2 + "," + y + "\n";
+							if (match_flag)
+								print "Match found! " + *it + "," + i + " == " + x2 + "," + y + "\n";
 							break;
 						}
 					}
@@ -190,15 +192,19 @@ int main(int argc, char* argv[]) {
 	// Flags
 	bool bucket_flag 	= false;
 	bool coord_flag		= false;
+	bool match_flag		= false;
 
 	// CLI args
 	for (int i = 0; i < argc; i++) {
-		switch (getopt(argc, argv, "bch")) {
+		switch (getopt(argc, argv, "bchm")) {
 			case 'b':
 				bucket_flag = true;
 				break;
 			case 'c':
 				coord_flag 	= true;
+				break;
+			case 'm':
+				match_flag	= true;
 				break;
 			case -1:
 				break;
@@ -236,7 +242,7 @@ int main(int argc, char* argv[]) {
 	}
 
 	// Count squares
-	int count = countSquares(bkts);
+	int count = countSquares(bkts, match_flag);
 
 	print "There are " + count + " squares!\n";
 
